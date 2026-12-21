@@ -15,16 +15,17 @@ function App() {
   const roll = () => setGame(s=>rollDice(s));
   const move = (i:number) => setGame(s=>moveToken(s,i));
   const reset = () => setGame(freshGame());
+  const homePanel = (p: Player, label: string, cls: string) => <div className={"home "+cls}><strong>{label}</strong><div>{game.positions[p].map((pos,i)=><button key={i} className={"home-token "+p+" "+(moves.includes(i)&&p===active?"can-move":"")} onClick={()=>p===active&&move(i)} disabled={!(p===active&&moves.includes(i))}>{pos===57?"✓":pos>50?"H":pos===-1?i+1:""}</button>)}</div></div>;
   return <main className="app">
     <header><div className="brand"><span className="brand-mark">✦</span><div><b>LUDO</b><small>INDEPENDENT EDITION</small></div></div><div className="coin">🪙 <b>1,000</b></div></header>
     <section className="welcome"><div><span className="eyebrow">CLASSIC BOARD GAME</span><h1>Roll. Move. <em>Win.</em></h1><p>Play together on one device.</p></div><button className="new-game" onClick={reset}>＋ New game</button></section>
     <nav className="mode-tabs"><button className={mode==="local"?"selected":""} onClick={()=>setMode("local")}>Local game</button><button className={mode==="quick"?"selected":""} onClick={()=>setMode("quick")}>Quick match <span>SOON</span></button></nav>
     <section className="game-layout">
       <div className="board-wrap"><div className="board">
-        <div className="home red-home"><strong>RED</strong><div>{[0,1,2,3].map(i=><i key={i}/>)}</div></div>
-        <div className="home green-home"><strong>GREEN</strong><div>{[0,1,2,3].map(i=><i key={i}/>)}</div></div>
-        <div className="home yellow-home"><strong>YELLOW</strong><div>{[0,1,2,3].map(i=><i key={i}/>)}</div></div>
-        <div className="home blue-home"><strong>BLUE</strong><div>{[0,1,2,3].map(i=><i key={i}/>)}</div></div>
+        {homePanel("red","RED","red-home")}
+        {homePanel("green","GREEN","green-home")}
+        {homePanel("yellow","YELLOW","yellow-home")}
+        {homePanel("blue","BLUE","blue-home")}
         <svg className="track" viewBox="0 0 100 100" aria-label="Ludo track">
           {track.map((pt,i)=><g key={i}><circle cx={pt.x} cy={pt.y} r="2.5" className={i%13===0?"start-square":""}/><text x={pt.x} y={pt.y+.8}>{[0,13,26,39].includes(i)?"★":""}</text></g>)}
           <path d="M50 38 L62 50 L50 62 L38 50 Z" fill="#fff" stroke="#d9dfeb" strokeWidth=".6"/>
